@@ -1,0 +1,39 @@
+# Envios NorteLog: whoami responde con el nombre del Pod que atiende
+# cada peticion, para ver el reparto de carga del Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envios
+  labels:
+    app: envios
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: envios
+  template:
+    metadata:
+      labels:
+        app: envios
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.12.0
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
