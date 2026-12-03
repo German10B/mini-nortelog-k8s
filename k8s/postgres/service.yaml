@@ -1,0 +1,14 @@
+# Service ClusterIP de PostgreSQL: Adminer se conecta por este nombre.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app: postgres
+spec:
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres
