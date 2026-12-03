@@ -25,10 +25,11 @@ deploy: ## Despliega todo y espera a que este listo
 	kubectl -n $(NAMESPACE) rollout status deploy/postgres
 	kubectl -n $(NAMESPACE) rollout status deploy/adminer
 
+# Los reintentos cubren los segundos en que Traefik asienta el Ingress justo tras el despliegue.
 test: ## Comprueba que las 3 URLs responden
-	curl -fsS -H "Host: web.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  web"
-	curl -fsS -H "Host: envios.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  envios"
-	curl -fsS -H "Host: adminer.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  adminer"
+	curl -fsS --retry 5 --retry-connrefused --retry-all-errors -H "Host: web.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  web"
+	curl -fsS --retry 5 --retry-connrefused --retry-all-errors -H "Host: envios.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  envios"
+	curl -fsS --retry 5 --retry-connrefused --retry-all-errors -H "Host: adminer.nortelog.localhost" http://localhost:8080 > /dev/null && echo "OK  adminer"
 
 images: ## Descarga las imagenes y las importa al cluster
 	docker pull nginx:1.31.10-alpine
