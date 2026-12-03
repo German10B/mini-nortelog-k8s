@@ -1,0 +1,42 @@
+# Ingress unico de NorteLog con Traefik, que ya viene en K3s.
+# Los tres hostnames se resuelven a localhost en el navegador
+# y llegan aqui por el puerto 8080 del equipo.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: nortelog
+  labels:
+    app: nortelog
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: web.nortelog.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80
+    - host: envios.nortelog.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: envios
+                port:
+                  number: 80
+    - host: adminer.nortelog.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: adminer
+                port:
+                  number: 8080
