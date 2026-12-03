@@ -1,0 +1,14 @@
+# Cluster k3d de Mini-Nortelog: 1 server + 2 agents, con K3s fijado.
+# Se crea con: k3d cluster create --config k3d/cluster.yaml
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: mini-nortelog
+image: rancher/k3s:v1.37.2-k3s1
+servers: 1
+agents: 2
+ports:
+  # 8080 del equipo -> 80 del balanceador de k3d (Ingress Traefik)
+  - port: "8080:80"
+    nodeFilters:
+      - loadbalancer
