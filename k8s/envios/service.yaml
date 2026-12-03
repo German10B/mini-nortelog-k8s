@@ -1,0 +1,14 @@
+# Service ClusterIP de envios: balancea las peticiones entre los pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: envios
+  labels:
+    app: envios
+spec:
+  selector:
+    app: envios
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
