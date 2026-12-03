@@ -1,0 +1,14 @@
+# PVC de PostgreSQL: 1 Gi en la StorageClass local-path que trae K3s.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  labels:
+    app: postgres
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 1Gi
