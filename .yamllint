@@ -1,0 +1,12 @@
+# Config yamllint del repo: default + dos ajustes para los
+# manifiestos de Kubernetes y el workflow de GitHub Actions:
+# - document-start off: los YAML empiezan con comentario de
+#   cabecera, no con ---
+# - truthy check-keys false: 'on:' es una clave valida de
+#   GitHub Actions, no un booleano
+extends: default
+
+rules:
+  document-start: disable
+  truthy:
+    check-keys: false
