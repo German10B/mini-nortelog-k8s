@@ -1,0 +1,5 @@
+# Credenciales reales: se generan desde .env.example, nunca al repo
+.env
+
+# kubeconfig: k3d escribe kubeconfigs con credenciales de admin del cluster
+*kubeconfig*
