@@ -1,0 +1,7 @@
+# Namespace unico del proyecto: aqui viven todos los objetos.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mini-nortelog
+  labels:
+    app: mini-nortelog

@@ -1,0 +1,17 @@
+# Base kustomize: namespace comun y etiqueta part-of en todo.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mini-nortelog
+
+labels:
+  - pairs:
+      part-of: mini-nortelog
+    includeSelectors: false
+    includeTemplates: true
+
+resources:
+  - namespace.yaml
+  - web/configmap.yaml
+  - web/deployment.yaml
+  - web/service.yaml
