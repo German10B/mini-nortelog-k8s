@@ -1,4 +1,4 @@
-# Pagina corporativa de NorteLog: nginx la monta como index.html.
+# Página corporativa de NorteLog: nginx la monta como index.html.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -49,11 +49,11 @@ data:
     <body>
       <main class="card">
         <h1>NorteLog</h1>
-        <p>Logistica y transporte del norte.</p>
+        <p>Logística y transporte del norte.</p>
         <p class="tag">Web corporativa servida por Kubernetes (k3d)</p>
         <footer>
-          <p>Autor: German Diez Beltran</p>
-          <p>Pagina publicada el 3 de diciembre de 2026</p>
+          <p>Autor: Germán Díez Beltrán</p>
+          <p>Página publicada el 3 de diciembre de 2026</p>
         </footer>
       </main>
     </body>
